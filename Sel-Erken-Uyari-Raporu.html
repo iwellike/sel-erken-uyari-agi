@@ -1,0 +1,63 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><title>Sel Erken Uyarı Ağı</title>
+<style>@page{size:A4;margin:18mm}body{font:11pt/1.45 "Segoe UI",sans-serif;color:#14283a;margin:0}h1{font-size:30pt;line-height:1.07;margin:12pt 0}h2{font-size:17pt;color:#006568;margin:14pt 0 5pt}p{margin:5pt 0 8pt}.course{font-size:10pt;letter-spacing:.06em;color:#006568;font-weight:bold}.page{break-after:page}.page:last-child{break-after:auto}table{width:100%;border-collapse:collapse;font-size:9.5pt}th,td{padding:6pt 5pt;text-align:left;border-bottom:1px solid #cbd9df}th{background:#eaf3f4}pre{padding:13pt;background:#f2f6f7;font:9.5pt/1.5 Consolas,monospace}li{margin-bottom:5pt}small{color:#465b6c}code{font:10pt Consolas,monospace}.todo{background:#fff3b0;padding:1pt 5pt;border-radius:3px;font-weight:bold}.shot{border:2px dashed #8fb3bb;border-radius:6px;padding:14pt;margin:8pt 0;background:#f7fbfb}.shot b{color:#006568}</style>
+<section class="page"><p class="course">SAMSUN ÜNİVERSİTESİ · YAZILIM MÜHENDİSLİĞİ</p>
+<h1>Sel Erken Uyarı Ağı</h1><p><strong>MYAZ 305 · Bilgisayar Ağları ve Veri İletişimi</strong><br>Kurumsal Ağ Yapısı Tasarımı ve Packet Tracer Uygulaması<br>Aralık 2026</p>
+<p>Ad soyad: <span class="todo">[AD SOYAD GİRİLECEK]</span> &nbsp; Öğrenci no: <span class="todo">[ÖĞRENCİ NO GİRİLECEK]</span></p>
+<h2>1. Senaryo ve amaç</h2><p>Bir belediyenin dere ölçüm istasyonu ile kriz merkezi arasında bir IPv4 ağı tasarlandı. Ölçüm PC'si ve saha teknisyeni farklı VLAN'lara ayrıldı. Kriz merkezindeki sunucu adres dağıtımı, ad çözümleme ve kurum içi uyarı paneli sağlar. Uyarı panelindeki 3,2 m su seviyesi ile 2,8 m eşik değerleri senaryo verisidir.</p>
+<h2>2. Topoloji</h2>
+<svg viewBox="0 0 760 300" width="100%" style="max-width:720px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg">
+<style>.dev{font:bold 11px "Segoe UI",sans-serif;fill:#14283a}.lbl{font:10px "Segoe UI",sans-serif;fill:#465b6c}.ip{font:9px Consolas,monospace;fill:#006568}.lk{stroke:#8fb3bb;stroke-width:2;fill:none}.box{stroke:#006568;stroke-width:1.5;rx:6}</style>
+<rect class="box" x="330" y="10" width="110" height="40" fill="#eaf3f4"/><text class="dev" x="385" y="26" text-anchor="middle">Router2</text><text class="lbl" x="385" y="40" text-anchor="middle">R-YEDEK</text>
+<rect class="box" x="60" y="110" width="120" height="40" fill="#eaf3f4"/><text class="dev" x="120" y="126" text-anchor="middle">Router0</text><text class="lbl" x="120" y="140" text-anchor="middle">R-MERKEZ</text>
+<rect class="box" x="590" y="110" width="120" height="40" fill="#eaf3f4"/><text class="dev" x="650" y="126" text-anchor="middle">Router1</text><text class="lbl" x="650" y="140" text-anchor="middle">R-SAHA</text>
+<path class="lk" d="M360,50 L150,110"/><text class="ip" x="220" y="85">10.255.0.4/30</text>
+<path class="lk" d="M410,50 L620,110"/><text class="ip" x="500" y="85">10.255.0.8/30</text>
+<path class="lk" d="M180,130 L590,130"/><text class="ip" x="330" y="124" text-anchor="middle">10.255.0.0/30 · ana hat</text>
+<rect class="box" x="60" y="200" width="120" height="36" fill="#dff0e6"/><text class="dev" x="120" y="216" text-anchor="middle">Switch0</text><text class="lbl" x="120" y="229" text-anchor="middle">SW-MERKEZ</text>
+<rect class="box" x="590" y="200" width="120" height="36" fill="#dff0e6"/><text class="dev" x="650" y="216" text-anchor="middle">Switch1</text><text class="lbl" x="650" y="229" text-anchor="middle">SW-SAHA</text>
+<path class="lk" d="M120,150 L120,200"/><text class="lbl" x="128" y="178">trunk</text>
+<path class="lk" d="M650,150 L650,200"/><text class="lbl" x="658" y="178">trunk</text>
+<rect class="box" x="10" y="260" width="90" height="34" fill="#fde2e2"/><text class="dev" x="55" y="279" text-anchor="middle" style="font-size:10px">Kriz PC</text>
+<rect class="box" x="140" y="260" width="90" height="34" fill="#e3e0fa"/><text class="dev" x="185" y="279" text-anchor="middle" style="font-size:10px">Sunucu</text>
+<rect class="box" x="540" y="260" width="90" height="34" fill="#fff3cf"/><text class="dev" x="585" y="279" text-anchor="middle" style="font-size:10px">Ölçüm PC</text>
+<rect class="box" x="650" y="260" width="100" height="34" fill="#d8ecf7"/><text class="dev" x="700" y="274" text-anchor="middle" style="font-size:9.5px">Erişim noktası</text><text class="lbl" x="700" y="287" text-anchor="middle" style="font-size:8px">+ teknisyen (Wi-Fi)</text>
+<path class="lk" d="M120,236 L55,260"/><path class="lk" d="M120,236 L185,260"/>
+<path class="lk" d="M650,236 L585,260"/><path class="lk" d="M650,236 L700,260"/>
+<text class="lbl" x="55" y="300" text-anchor="middle">VLAN 10</text><text class="lbl" x="185" y="300" text-anchor="middle">VLAN 30</text><text class="lbl" x="585" y="300" text-anchor="middle">VLAN 20</text><text class="lbl" x="700" y="300" text-anchor="middle">VLAN 40</text>
+</svg>
+<p>Üç Cisco 2911 router şubeler arası yönlendirmeyi sağlar. İki 2960 switch, uçları erişim portlarına bağlar ve VLAN trafiğini trunk üzerinden router alt arayüzlerine taşır. Saha erişim noktası teknik ekip VLAN'ına kablolu olarak bağlıdır. Teknisyen dizüstüsü WPC300N modülüyle erişim noktasına bağlanır.</p>
+<h2>3. IPv4 adres planı</h2>
+<table><thead><tr><th>Ağ</th><th>Alt ağ</th><th>Geçit / hat uçları</th><th>Broadcast</th><th>Adres sayısı</th></tr></thead><tbody>
+<tr><td>10 · Kriz Yönetimi</td><td>10.10.10.0/27</td><td>10.10.10.1</td><td>10.10.10.31</td><td>30</td></tr>
+<tr><td>20 · Saha Ölçüm</td><td>10.10.20.0/28</td><td>10.10.20.1</td><td>10.10.20.15</td><td>14</td></tr>
+<tr><td>30 · Sunucular</td><td>10.10.10.64/28</td><td>10.10.10.65</td><td>10.10.10.79</td><td>14</td></tr>
+<tr><td>40 · Teknik Ekip</td><td>10.10.20.32/27</td><td>10.10.20.33</td><td>10.10.20.63</td><td>30</td></tr>
+<tr><td>Ana hat</td><td>10.255.0.0/30</td><td>10.255.0.1–2</td><td>10.255.0.3</td><td>2</td></tr>
+<tr><td>Merkez–yedek</td><td>10.255.0.4/30</td><td>10.255.0.5–6</td><td>10.255.0.7</td><td>2</td></tr>
+<tr><td>Saha–yedek</td><td>10.255.0.8/30</td><td>10.255.0.9–10</td><td>10.255.0.11</td><td>2</td></tr>
+</tbody></table><p><small>Kullanılabilir adres sayısı 2<sup>32−önek</sup> − 2 formülüyle hesaplandı.</small></p>
+<div class="shot"><b>Ekran görüntüsü 1 — Genel topoloji:</b> Packet Tracer'da Logical görünümde tüm cihazları ve bağlantıları gösteren tam ekran görüntüsünü buraya yapıştırın.</div>
+</section>
+<section class="page"><p class="course">SEL ERKEN UYARI AĞI · UYGULAMA VE TEST</p>
+<h2>4. Yapılandırma</h2><p>Her switch'in G0/1 portu trunk olarak yapılandırıldı. Merkez switch'inde F0/1 VLAN 10'a, F0/2 VLAN 30'a atandı. Saha switch'inde F0/1 VLAN 20'ye, F0/2 VLAN 40'a atandı. Router G0/0 alt arayüzleri ilgili VLAN'ları 802.1Q ile sonlandırır.</p>
+<p>Router'larda OSPF süreç 1, alan 0 kullanıldı. Doğrudan bağlantıdaki arayüz maliyeti 10, yedek bağlantılardaki arayüz maliyeti 50 olarak ayarlandı. Merkez–yedek bağlantısı iki uçta noktadan noktaya OSPF ağ türüyle yapılandırıldı. DHCP istekleri istemci VLAN'larından <code>ip helper-address 10.10.10.66</code> ile merkeze yönlendirilir.</p>
+<div class="shot"><b>Ekran görüntüsü 2 — Switch/Router yapılandırması:</b> R-MERKEZ'de <code>show running-config</code> çıktısından VLAN alt arayüzleri ve OSPF bloğunu gösteren CLI penceresini buraya yapıştırın.</div>
+<h2>5. Sunucu hizmetleri</h2><p>Server-PT, <code>10.10.10.66/28</code> statik adresini ve <code>10.10.10.65</code> varsayılan ağ geçidini kullanır. DNS kaydı <code>uyari.belediye.test</code> adını bu adrese çözer. HTTP paneli <code>/uyari.html</code> yolundadır.</p>
+<table><thead><tr><th>DHCP havuzu</th><th>Dağıtım aralığı</th><th>Maske</th><th>DNS sunucusu</th></tr></thead><tbody>
+<tr><td>KRIZ</td><td>10.10.10.10–19</td><td>255.255.255.224</td><td>10.10.10.66</td></tr>
+<tr><td>OLCUM</td><td>10.10.20.5–14</td><td>255.255.255.240</td><td>10.10.10.66</td></tr>
+<tr><td>TEKNIK</td><td>10.10.20.40–49</td><td>255.255.255.224</td><td>10.10.10.66</td></tr></tbody></table>
+<div class="shot"><b>Ekran görüntüsü 3 — Sunucu servisleri:</b> Server-PT üzerinde Config sekmesinden DHCP havuzları ve DNS kaydı ekranlarını buraya yapıştırın.</div>
+<h2>6. Packet Tracer doğrulaması</h2>
+<table><thead><tr><th>Test</th><th>Gözlenen sonuç</th></tr></thead><tbody>
+<tr><td>Saha router OSPF komşuluğu</td><td>Saha router'ının merkez ve yedek komşuları FULL durumuna ulaştı. Merkez–yedek komşuluğu da FULL olarak gözlendi.</td></tr>
+<tr><td>Ölçüm PC'sinde DHCP</td><td>Ölçüm PC'si 10.10.20.5/28, kriz PC'si 10.10.10.10/27 aldı. İki istemciye de 10.10.10.66 DNS adresi verildi.</td></tr>
+<tr><td>Alan adı ile HTTP erişimi</td><td>Ana hat açıkken ölçüm PC'sinde uyarı paneli görüntülendi.</td></tr>
+<tr><td>Ana hat kesintisi</td><td>Saha G0/1 kapatıldığında <code>tracert</code> yedek router üzerinden sunucuya ulaştı. Uyarı paneli alan adıyla açıldı. Test sonunda G0/1 yeniden açıldı.</td></tr>
+<tr><td>Kablosuz istemci</td><td>Teknisyen dizüstüsü 10.10.20.40/27 adresini Wi-Fi üzerinden aldı ve paneli açtı.</td></tr>
+</tbody></table>
+<div class="shot"><b>Ekran görüntüsü 4 — OSPF komşuluğu:</b> <code>show ip ospf neighbor</code> çıktısını buraya yapıştırın.</div>
+<div class="shot"><b>Ekran görüntüsü 5 — DHCP ve HTTP testi:</b> Ölçüm PC'sinin IP Configuration penceresi + tarayıcıda <code>uyari.belediye.test</code> ile açılan uyarı panelini buraya yapıştırın.</div>
+<div class="shot"><b>Ekran görüntüsü 6 — Failover testi:</b> Saha G0/1 kapalıyken çalışan <code>tracert 10.10.10.66</code> çıktısını (yedek yoldan geçtiğini gösteren) buraya yapıştırın.</div>
+<h2>7. Gözlenen yollar ve sunum</h2><p><strong>Ana hat:</strong> 10.10.20.1 → 10.255.0.1 → 10.10.10.66<br><strong>Yedek hat:</strong> 10.10.20.1 → 10.255.0.10 → 10.255.0.5 → 10.10.10.66</p><ol><li>Ölçüm PC'sinin DHCP ayarlarını ve uyarı panelini göster.</li><li>Ölçüm PC'sinden sunucuya <code>tracert 10.10.10.66</code> çalıştır.</li><li>Saha router'ının G0/1 portunu geçici kapat. Aynı testi yinele ve sonucu kaydet. Test sonunda portu yeniden aç.</li></ol>
+</section></html>
