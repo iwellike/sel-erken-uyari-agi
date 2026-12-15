@@ -41,7 +41,7 @@
 <section class="page"><p class="course">SEL ERKEN UYARI AĞI · UYGULAMA VE TEST</p>
 <h2>4. Yapılandırma</h2><p>Her switch'in G0/1 portu trunk olarak yapılandırıldı. Merkez switch'inde F0/1 VLAN 10'a, F0/2 VLAN 30'a atandı. Saha switch'inde F0/1 VLAN 20'ye, F0/2 VLAN 40'a atandı. Router G0/0 alt arayüzleri ilgili VLAN'ları 802.1Q ile sonlandırır.</p>
 <p>Router'larda OSPF süreç 1, alan 0 kullanıldı. Doğrudan bağlantıdaki arayüz maliyeti 10, yedek bağlantılardaki arayüz maliyeti 50 olarak ayarlandı. Merkez–yedek bağlantısı iki uçta noktadan noktaya OSPF ağ türüyle yapılandırıldı. DHCP istekleri istemci VLAN'larından <code>ip helper-address 10.10.10.66</code> ile merkeze yönlendirilir.</p>
-<div class="shot"><b>Ekran görüntüsü 2 — Switch/Router yapılandırması:</b> R-MERKEZ'de <code>show running-config</code> çıktısından VLAN alt arayüzleri ve OSPF bloğunu gösteren CLI penceresini buraya yapıştırın.</div>
+<div class="shot"><b>Ekran görüntüsü 2 — Router yapılandırması (R-MERKEZ):</b><br><img src="img/02-router-config.png" style="max-width:100%;margin-top:6pt;border:1px solid #cbd9df"></div>
 <h2>5. Sunucu hizmetleri</h2><p>Server-PT, <code>10.10.10.66/28</code> statik adresini ve <code>10.10.10.65</code> varsayılan ağ geçidini kullanır. DNS kaydı <code>uyari.belediye.test</code> adını bu adrese çözer. HTTP paneli <code>/uyari.html</code> yolundadır.</p>
 <table><thead><tr><th>DHCP havuzu</th><th>Dağıtım aralığı</th><th>Maske</th><th>DNS sunucusu</th></tr></thead><tbody>
 <tr><td>KRIZ</td><td>10.10.10.10–19</td><td>255.255.255.224</td><td>10.10.10.66</td></tr>
