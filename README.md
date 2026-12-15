@@ -8,6 +8,8 @@ Senaryo: Belediye dere ölçüm istasyonu ile kriz merkezi arasında IPv4 ağı.
 - `Sel-Erken-Uyari-Agi.pkt` — Packet Tracer proje dosyası
 - `Sel-Erken-Uyari-Raporu.html` / `.pdf` — proje raporu
 
-## Kalanlar
-- [ ] Ad soyad / öğrenci no kapak sayfasına girilecek
-- [ ] 6 doğrulama ekran görüntüsü alınıp rapora eklenecek (topoloji, show running-config, DHCP/DNS config, show ip ospf neighbor, DHCP+HTTP testi, failover tracert)
+## Durum
+- [x] Ad soyad / öğrenci no kapak sayfasına girildi
+- [x] 6 doğrulama ekran görüntüsü rapora eklendi (topoloji, show running-config, DHCP/DNS config, show ip ospf neighbor, DHCP+HTTP testi, failover shutdown/tracert/no shutdown)
+
+Rapor tamamlandı: `Sel-Erken-Uyari-Raporu.pdf`

@@ -57,7 +57,7 @@
 <tr><td>Kablosuz istemci</td><td>Teknisyen dizüstüsü 10.10.20.40/27 adresini Wi-Fi üzerinden aldı ve paneli açtı.</td></tr>
 </tbody></table>
 <div class="shot"><b>Ekran görüntüsü 4 — OSPF komşuluğu (R-SAHA):</b><br><img src="img/04-ospf-neighbor.png" style="max-width:100%;margin-top:6pt;border:1px solid #cbd9df"></div>
-<div class="shot"><b>Ekran görüntüsü 5 — DHCP ve HTTP testi:</b> Ölçüm PC'sinin IP Configuration penceresi + tarayıcıda <code>uyari.belediye.test</code> ile açılan uyarı panelini buraya yapıştırın.</div>
-<div class="shot"><b>Ekran görüntüsü 6 — Failover testi:</b> Saha G0/1 kapalıyken çalışan <code>tracert 10.10.10.66</code> çıktısını (yedek yoldan geçtiğini gösteren) buraya yapıştırın.</div>
+<div class="shot"><b>Ekran görüntüsü 5 — DHCP ve HTTP testi:</b><br><img src="img/05a-dhcp-pc.png" style="max-width:100%;margin-top:6pt;border:1px solid #cbd9df"><img src="img/05b-http-panel.png" style="max-width:100%;margin-top:6pt;border:1px solid #cbd9df"></div>
+<div class="shot"><b>Ekran görüntüsü 6 — Failover testi:</b> ana hat kapalıyken <code>tracert 10.10.10.66</code> yedek yoldan geçiyor; R-SAHA CLI logu <code>shutdown</code> ile OSPF komşuluğunun düşüp <code>no shutdown</code> ile arayüzün tekrar ayağa kalktığını gösteriyor.<br><img src="img/06-failover-tracert.png" style="max-width:100%;margin-top:6pt;border:1px solid #cbd9df"><img src="img/06b-shutdown-restore.png" style="max-width:100%;margin-top:6pt;border:1px solid #cbd9df"></div>
 <h2>7. Gözlenen yollar ve sunum</h2><p><strong>Ana hat:</strong> 10.10.20.1 → 10.255.0.1 → 10.10.10.66<br><strong>Yedek hat:</strong> 10.10.20.1 → 10.255.0.10 → 10.255.0.5 → 10.10.10.66</p><ol><li>Ölçüm PC'sinin DHCP ayarlarını ve uyarı panelini göster.</li><li>Ölçüm PC'sinden sunucuya <code>tracert 10.10.10.66</code> çalıştır.</li><li>Saha router'ının G0/1 portunu geçici kapat. Aynı testi yinele ve sonucu kaydet. Test sonunda portu yeniden aç.</li></ol>
 </section></html>
