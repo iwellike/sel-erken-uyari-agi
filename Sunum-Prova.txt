@@ -1,0 +1,47 @@
+﻿SEL ERKEN UYARI AĞI  |  MYAZ 305  |  Sunum provası
+
+Teslim klasöründeki .pkt dosyasının bir kopyasıyla çalış. Açılışta OSPF komşularının kurulmasını bekle. Packet Tracer'da Alt+D ile simülasyonu ilerletebilirsin.
+
+1. Topoloji
+“Ölçüm istasyonu iki yoldan merkeze ulaşabiliyor. Bir hat kesilirse OSPF diğerini seçiyor. Ölçüm PC'si ile teknisyen farklı VLAN'larda. Paneldeki su seviyesi örnek veri.”
+PC1 üzerinde Desktop > IP Configuration ekranını aç. 10.10.20.5–14 aralığını, /28 maskeyi ve 10.10.20.1 geçidini göster. Web Browser ile http://uyari.belediye.test/uyari.html aç. Laptop0 üzerinden ping 10.10.10.66 çalıştır.
+
+2. Anahtarlar
+Her anahtarda CLI sekmesine tıkla, Enter'a bas.
+enable
+show vlan brief
+show interfaces trunk
+Merkezde F0/1 VLAN 10, F0/2 VLAN 30. Sahada F0/1 VLAN 20, F0/2 VLAN 40. G0/1 portunda 802.1Q trunk beklenir.
+
+3. Ana yol ve kesinti
+PC1 > Desktop > Command Prompt içinde tracert 10.10.10.66 çalıştır.
+Router1 (R-SAHA) CLI ekranında sırasıyla çalıştır.
+enable
+show ip ospf neighbor
+show ip route ospf
+configure terminal
+interface g0/1
+shutdown
+end
+
+Yol değişince show ip route ospf çalıştır. 10.10.10.64/28 için sonraki adres 10.255.0.10 ve maliyet 101 olmalı. PC1 üzerinde tracert 10.10.10.66 komutunu tekrarla.
+
+4. Ana hattı mutlaka geri aç
+Router1 üzerinde çalıştır.
+configure terminal
+interface g0/1
+no shutdown
+end
+show ip ospf neighbor
+show ip route ospf
+
+İki komşu FULL olana ve sunucu ağı 10.255.0.1 üzerinden 11 maliyetine dönene kadar bekle. Geçiş anında eski yol kısa süre görülebilir.
+
+SORU PROVASI
+
+Neden /30? İki yönlendiricinin birer IP adresi için iki kullanılabilir adres yeterli.
+Neden ip helper-address? DHCP yayınları yönlendiriciyi kendiliğinden geçmez. İstekler merkezdeki sunucuya iletilir.
+[110/11] ne demek? 110 OSPF yönetim mesafesi, 11 toplam yol maliyetidir.
+Neden serverPool tek adres? .64 ağ, .65 ağ geçidi, .66 sabit sunucu. .67 ilk boş adres.
+VLAN tek başına erişimi engeller mi? Yayın alanlarını ayırır. VLAN'lar arasında yönlendirme varsa erişimi sınırlamak için ayrıca kurallar gerekir.
+Kesinti tamamen önlendi mi? İlk yedek yol ping testinde 4/5, sonraki testte 5/5 yanıt geldi. Tek sunucu ve erişim anahtarları hâlâ arıza noktaları.
